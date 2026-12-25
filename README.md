@@ -1,6 +1,6 @@
 # FilingTrace
 
-**[Explore on Render](https://filingtrace.onrender.com/)** · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md)
+**[Explore on Render](https://filingtrace-vrlw.onrender.com/)** · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md)
 
 Open **Claim review** and select an employee count. Compare the full agent against the memory-off and decomposer-off runs. Use **Read passage** to locate the exact quotation in the original PDF text. **Search filings** runs live BM25 queries across the three filings.
 
