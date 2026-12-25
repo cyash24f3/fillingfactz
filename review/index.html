@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FilingTrace · Filing evidence explorer</title>
+    <meta
+      name="description"
+      content="Search three CrowdStrike filings, verify quoted passages and explore recorded LangGraph decisions."
+    />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="icon" href="/assets/icon.svg" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/"
+          ><img alt="" width="36" src="/assets/icon.svg" />FilingTrace</a
+        ><a
+          href="https://github.com/cyash24f3/fillingfactz/blob/HEAD/docs/ARCHITECTURE.md"
+          >Architecture</a
+        ><a href="https://github.com/cyash24f3/fillingfactz">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="lead">
+        <div class="eyebrow">
+          CrowdStrike Holdings &nbsp; / &nbsp; 2024 filings
+        </div>
+        <h1>Trace a claim to the filing.</h1>
+        <p>
+          Inspect a recorded agent decision or search the original text across
+          one annual and two quarterly reports.
+        </p>
+      </div>
+      <div class="switch">
+        <button id="review" aria-pressed="true">Claim review</button
+        ><button id="find" aria-pressed="false">Search filings</button>
+      </div>
+      <section id="workspace" class="workspace">
+        <aside>
+          <div class="controls">
+            <label for="filter">Statements <span id="total"></span></label
+            ><select id="filter">
+              <option value="">All verdicts</option>
+              <option value="SUPPORTED">Supported</option>
+              <option value="CONTRADICTED">Contradicted</option>
+              <option value="OUTDATED">Outdated</option>
+              <option value="NOT_ENOUGH_INFO">Insufficient evidence</option>
+            </select>
+          </div>
+          <div id="list" role="group" aria-label="Recorded statements">
+            Loading cases…
+          </div>
+        </aside>
+        <article id="detail">
+          <div class="head">
+            <span class="eyebrow" id="caseid">Recorded Qwen run</span
+            ><select aria-label="Agent configuration" id="mode">
+              <option value="full">Full workflow</option>
+              <option value="no_memory">Memory off</option>
+              <option value="single_agent">Decomposer off</option>
+            </select>
+          </div>
+          <div id="decision" aria-live="polite"></div>
+          <div id="evidence"></div>
+          <div id="meta"></div>
+          <div class="head">
+            <button id="save">Export JSON ↓</button
+            ><a
+              href="https://github.com/cyash24f3/fillingfactz/blob/HEAD/results/benchmark/summary.md"
+              >Benchmark ↗</a
+            >
+          </div>
+        </article>
+      </section>
+      <section id="search" hidden>
+        <form>
+          <label for="q">Search the indexed PDF text</label>
+          <div class="input">
+            <input
+              id="q"
+              required
+              minlength="2"
+              maxlength="180"
+              placeholder="Try subscription revenue"
+            /><button>Search →</button>
+          </div>
+        </form>
+        <div class="chips">
+          <button>Full-time employees</button><button>Cash equivalents</button
+          ><button>Falcon update</button>
+        </div>
+        <p>
+          Live keyword retrieval ranks passages within each filing. Open a match
+          to check context and dates.
+        </p>
+        <div id="hits" aria-live="polite"></div>
+      </section>
+      <details>
+        <summary>What is live in this demo?</summary>
+        <p>
+          Search calls FastAPI and SQLite FTS5 against the three indexed PDFs.
+          Claim review displays saved LangGraph and Qwen3.5-9B runs on 20
+          development statements across three configurations. The outcomes
+          describe this limited corpus. A matching quote alone cannot establish
+          whether the reasoning is correct. “Outdated” refers to the latest
+          filing included here.
+        </p>
+        <p>
+          <a href="https://github.com/cyash24f3/fillingfactz#quick-start"
+            >Run the full local workflow for new claims ↗</a
+          >
+        </p>
+      </details>
+    </main>
+    <dialog id="source" aria-labelledby="title">
+      <div class="head">
+        <h2 id="title">Passage</h2>
+        <button id="close" aria-label="Close passage">Close ×</button>
+      </div>
+      <p id="match"></p>
+      <pre id="text"></pre>
+      <a id="original" target="_blank" rel="noreferrer">Original filing ↗</a>
+    </dialog>
+    <footer>
+      FilingTrace · Yash Chavan <span>FastAPI / LangGraph / SQLite FTS5</span>
+    </footer>
+  </body>
+</html>

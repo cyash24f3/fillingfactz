@@ -11,7 +11,7 @@ from filing_checker.ui_client import (
 
 
 st.set_page_config(
-    page_title="Filing Fact-Checker",
+    page_title="FilingTrace",
     layout="wide",
 )
 
@@ -290,7 +290,7 @@ if "batch_runs" not in st.session_state:
     st.session_state.batch_runs = []
 
 
-st.title("Filing Fact-Checker")
+st.title("FilingTrace")
 
 st.caption("Review statements against the supplied CrowdStrike filings.")
 

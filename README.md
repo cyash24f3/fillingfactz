@@ -1,4 +1,14 @@
-# Filing Fact-Checker
+# FilingTrace
+
+**[Explore on Render](https://filingtrace.onrender.com/)** · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md)
+
+Open **Claim review** and select an employee count. Compare the full agent against the memory-off and decomposer-off runs. Use **Read passage** to locate the exact quotation in the original PDF text. **Search filings** runs live BM25 queries across the three filings.
+
+The public FastAPI service is read-only. It serves 60 recorded Qwen runs over 20 development statements and retrieves live evidence. The local workflow below runs the LangGraph agents on new claims. All dates and verdicts refer to the included 2024 filings.
+
+To run just the public explorer, install `requirements-render.txt` in a Python 3.12 environment, run `python -m filing_checker.prepare`, then `uvicorn filing_checker.public:app`. Render uses the same build and a readiness check at `/health`.
+
+## Local agent
 
 Evidence-grounded verification of company statements against official CrowdStrike
 filings. Each result includes a verdict, exact source quotations, PDF page numbers,

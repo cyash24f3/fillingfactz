@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: filingtrace
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-render.txt && python -m filing_checker.prepare
+    startCommand: uvicorn filing_checker.public:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.13
